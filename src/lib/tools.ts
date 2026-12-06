@@ -1,7 +1,7 @@
 export const SITE_NAME = "SnapFileTools";
 export const SITE_DOMAIN = "snapfiletools.online";
 export const SITE_URL = "https://snapfiletools.online";
-export const CONTACT_EMAIL = "ezekielxap@gmail.com";
+export const CONTACT_EMAIL = "onelovecomedies172@gmail.com";
 
 export interface ToolInfo {
   slug: string;
