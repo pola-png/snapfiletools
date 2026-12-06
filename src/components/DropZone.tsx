@@ -48,7 +48,7 @@ export function DropZone({
         }
       }}
       aria-label={label}
-      className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-all ${
+      className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-8 text-center transition-all sm:px-6 sm:py-10 ${
         isDragging
           ? "border-blue-600 bg-blue-50/70"
           : "border-slate-300 bg-slate-50/70 hover:border-blue-500 hover:bg-blue-50/30"

@@ -294,7 +294,7 @@ export function ImageCropperTool() {
                 src={sourceUrl}
                 alt="Crop workspace"
                 draggable={false}
-                className="max-h-[420px] max-w-full block opacity-55"
+                className="max-h-[55vh] sm:max-h-[420px] max-w-full block opacity-55"
               />
 
               {/* Highlighted Crop Box */}
@@ -312,13 +312,15 @@ export function ImageCropperTool() {
                 <div
                   onPointerDown={(e) => handlePointerDown(e, "se")}
                   aria-label="Resize crop box"
-                  className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-blue-600 bg-white shadow"
-                />
+                  className="absolute -bottom-3 -right-3 flex h-7 w-7 cursor-nwse-resize items-center justify-center rounded-full border-2 border-blue-600 bg-white shadow sm:-bottom-2.5 sm:-right-2.5 sm:h-5 sm:w-5"
+                >
+                  <span className="h-2 w-2 rounded-full bg-blue-600 sm:h-1.5 sm:w-1.5" />
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={() => {
@@ -326,17 +328,17 @@ export function ImageCropperTool() {
                 setCroppedBlob(null);
                 setError("");
               }}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 sm:w-auto"
             >
               <RefreshCw className="h-4 w-4" />
               Choose Another Image
             </button>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 type="button"
                 onClick={handleApplyCrop}
-                className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 sm:w-auto"
               >
                 <Crop className="h-4 w-4" />
                 Preview Crop
@@ -346,7 +348,7 @@ export function ImageCropperTool() {
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 sm:w-auto"
                 >
                   <Download className="h-4 w-4" />
                   Download ({formatBytes(croppedBlob.size)})

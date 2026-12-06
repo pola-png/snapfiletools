@@ -65,7 +65,7 @@ export function SiteHeader() {
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className={`rounded-lg px-3 py-2 text-sm font-medium ${
+              className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
                 pathname === "/"
                   ? "bg-blue-50 text-blue-700"
                   : "text-slate-700 hover:bg-slate-100"
@@ -80,7 +80,7 @@ export function SiteHeader() {
                   key={tool.slug}
                   href={tool.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium ${
+                  className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
                     active
                       ? "bg-blue-50 text-blue-700"
                       : "text-slate-700 hover:bg-slate-100"
