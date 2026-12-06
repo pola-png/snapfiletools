@@ -13,7 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { PrivacyBadge } from "@/components/PrivacyBadge";
-import { SITE_DOMAIN, SITE_NAME, TOOLS, ToolInfo } from "@/lib/tools";
+import { SITE_DOMAIN, SITE_NAME, SITE_URL, TOOLS, ToolInfo } from "@/lib/tools";
 
 export const metadata: Metadata = {
   title: `${SITE_NAME} — Free Private Online Image Tools (${SITE_DOMAIN})`,
@@ -43,8 +43,21 @@ function ToolIcon({ name }: { name: ToolInfo["iconName"] }) {
 }
 
 export default function HomePage() {
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    description:
+      "Free browser-based image compressor, WebP/HEIC/JPG/PNG converters, image resizer, and aspect-ratio cropper.",
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
       {/* Hero */}
       <section className="mx-auto max-w-3xl text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">

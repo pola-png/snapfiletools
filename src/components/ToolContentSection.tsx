@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TOOLS } from "@/lib/tools";
+import { SITE_NAME, SITE_URL, TOOLS } from "@/lib/tools";
 
 export interface FaqItem {
   question: string;
@@ -23,10 +23,55 @@ export function ToolContentSection({
   guideParagraphs,
   faqs,
 }: ToolContentSectionProps) {
+  const currentTool = TOOLS.find((t) => t.slug === currentSlug);
   const relatedTools = TOOLS.filter((t) => t.slug !== currentSlug).slice(0, 3);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...(currentTool
+        ? [
+            {
+              "@type": "WebApplication",
+              name: currentTool.name,
+              description: currentTool.description,
+              url: `${SITE_URL}${currentTool.href}/`,
+              applicationCategory: "MultimediaApplication",
+              operatingSystem: "Any",
+              browserRequirements: "Requires JavaScript and HTML5 Canvas",
+              offers: {
+                "@type": "Offer",
+                price: "0",
+                priceCurrency: "USD",
+              },
+              provider: {
+                "@type": "Organization",
+                name: SITE_NAME,
+                url: SITE_URL,
+              },
+            },
+          ]
+        : []),
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
 
   return (
     <div className="mt-12 space-y-12 border-t border-slate-200 pt-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 3-Step How to Use Guide */}
       <section aria-labelledby="how-to-heading">
         <h2
