@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { CONTACT_EMAIL, SITE_DOMAIN, SITE_NAME, TOOLS } from "@/lib/tools";
 
 export function SiteFooter() {
@@ -68,6 +69,9 @@ export function SiteFooter() {
                 <Link href="/contact" className="hover:text-blue-600 hover:underline">
                   Contact ({CONTACT_EMAIL})
                 </Link>
+              </li>
+              <li>
+                <CookieSettingsButton />
               </li>
             </ul>
           </div>
