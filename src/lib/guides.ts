@@ -6,6 +6,10 @@ export interface GuideSection {
     headers: string[];
     rows: string[][];
   };
+  links?: {
+    label: string;
+    url: string;
+  }[];
 }
 
 export interface GuideArticle {
@@ -545,6 +549,282 @@ export const GUIDES: GuideArticle[] = [
         question: "Why is client-side conversion faster on large photos?",
         answer:
           "Uploading a 15MB PNG over mobile data can take 10–30 seconds before a server even starts converting it. Processing locally skips the upload and download round-trip entirely.",
+      },
+    ],
+  },
+  {
+    slug: "best-free-online-image-compressors",
+    href: "/guides/best-free-online-image-compressors",
+    title:
+      "5 Best Free Online Image Compressors Compared (Privacy, Limits & Features)",
+    description:
+      "An objective comparison of TinyPNG, Squoosh, Compressor.io, Optimizilla, and SnapFileTools—covering server vs. browser privacy, free limits, and best use cases.",
+    category: "Comparisons",
+    readTime: "7 min read",
+    publishedDate: "2026-12-23",
+    relatedToolSlugs: ["image-compressor", "png-to-jpg", "webp-to-jpg"],
+    intro: [
+      "Choosing a free online image compressor depends on more than just how small the output file gets. Some tools excel at automated bulk compression and developer APIs, while others prioritize zero-upload privacy for sensitive documents, receipts, and personal photos.",
+      "Below is an honest, side-by-side comparison of five widely used image compression tools—highlighting where each well-known service genuinely excels and where a local browser-based tool like SnapFileTools fits best.",
+    ],
+    sections: [
+      {
+        heading: "At-a-Glance Feature Comparison",
+        paragraphs: [
+          "Compare processing privacy, free-tier upload limits, and ideal workflows across all five compressors:",
+        ],
+        table: {
+          headers: ["Tool", "Processing", "Free Tier Notes", "Best For"],
+          rows: [
+            ["TinyPNG", "Server upload", "Up to 20 images (5MB each)", "Smart PNG/JPG ratio & API"],
+            ["Squoosh", "Local browser (WASM)", "Single image at a time", "Advanced codec & slider control"],
+            ["Compressor.io", "Server upload", "Lossy & lossless modes", "Before/after visual comparison"],
+            ["Optimizilla", "Server upload", "Up to 20 images per batch", "Per-image quality sliders"],
+            ["SnapFileTools", "Local browser (Canvas)", "No uploads, no sign-up", "Private everyday compression"],
+          ],
+        },
+      },
+      {
+        heading: "1. TinyPNG — Best for Smart Lossy Ratios & Developer APIs",
+        paragraphs: [
+          "TinyPNG is widely regarded as the industry benchmark for smart lossy PNG and JPEG compression. Its server-side pipeline consistently produces small, clean files and offers WordPress plugins and automated API access for web developers.",
+          "The tradeoff on the free web tier is a cap of 20 images at a time (5MB maximum per file) and the fact that files must be uploaded to TinyPNG's servers.",
+        ],
+        links: [{ label: "Visit TinyPNG (official site)", url: "https://tinypng.com/" }],
+      },
+      {
+        heading: "2. Squoosh — Best for Granular Codec Control",
+        paragraphs: [
+          "Built by the Google Chrome team, Squoosh runs 100% locally in the browser using WebAssembly. Like SnapFileTools, it keeps your images private on your device and gives you a split-screen before/after slider with deep codec options (MozJPEG, WebP, AVIF, OxiPNG).",
+          "Its main limitation for casual users is that it handles one image at a time and exposes technical controls that can feel overwhelming if you just want a fast compression preset.",
+        ],
+        links: [{ label: "Visit Squoosh (official site)", url: "https://squoosh.app/" }],
+      },
+      {
+        heading: "3. Compressor.io — Best for Simple Lossy vs. Lossless Switching",
+        paragraphs: [
+          "Compressor.io offers a clean interface with both lossless and lossy compression modes and a convenient visual before/after slider. It works well for quick one-off web graphics, though files are processed on remote servers.",
+        ],
+        links: [{ label: "Visit Compressor.io (official site)", url: "https://compressor.io/" }],
+      },
+      {
+        heading: "4. Optimizilla — Best for Batch Sliders",
+        paragraphs: [
+          "Optimizilla (ImageCompressor.com) stands out for letting you queue up to 20 images and fine-tune the compression quality slider individually for each file before downloading the batch as a ZIP archive.",
+        ],
+        links: [{ label: "Visit Optimizilla (official site)", url: "https://imagecompressor.com/" }],
+      },
+      {
+        heading: "5. SnapFileTools — Best for Everyday Browser Privacy",
+        paragraphs: [
+          "SnapFileTools Image Compressor runs 100% locally in your browser using HTML5 Canvas and Web Workers—meaning zero server uploads, no daily upload caps, and no account required. It pairs a simple quality slider with max-dimension caps and instant JPG/PNG/WebP format switching.",
+          "It is intentionally focused on quick, private single-image workflows rather than bulk ZIP queues or developer APIs.",
+        ],
+      },
+      {
+        heading: "Which Image Compressor Should You Pick?",
+        paragraphs: [
+          "There is no single tool for every job—match the tool to your priority:",
+        ],
+        bullets: [
+          "Choose TinyPNG if you need automated API compression or WordPress integration.",
+          "Choose Squoosh if you want deep WebAssembly codec tuning and split-screen inspection.",
+          "Choose Optimizilla if you want to adjust individual sliders for up to 20 server-processed images at once.",
+          "Choose SnapFileTools when you want instant, 100% private compression for passports, IDs, receipts, or personal photos with zero uploads.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which free image compressor is safest for IDs or sensitive documents?",
+        answer:
+          "Browser-based tools like SnapFileTools and Google's Squoosh are the safest choices because your images stay inside your device memory and are never uploaded to a remote server.",
+      },
+      {
+        question: "Do free server-based compressors have file size limits?",
+        answer:
+          "Yes. Most server-based tools enforce free-tier caps—for example, TinyPNG's web tool limits free uploads to 20 images up to 5MB each—because remote processing costs server bandwidth.",
+      },
+    ],
+  },
+  {
+    slug: "best-free-image-resizers-and-croppers",
+    href: "/guides/best-free-image-resizers-and-croppers",
+    title:
+      "Best Free Online Image Resizers & Croppers for Social Media & Forms",
+    description:
+      "Compare Bulk Resize Photos, iLoveIMG, Simple Image Resizer, PicResize, and SnapFileTools to find the fastest, safest tool for resizing and cropping.",
+    category: "Comparisons",
+    readTime: "6 min read",
+    publishedDate: "2026-12-23",
+    relatedToolSlugs: ["image-resizer", "image-cropper", "image-compressor"],
+    intro: [
+      "Whether you are preparing an Instagram 4:5 post, a 1280×720 YouTube thumbnail, or a 600×600 passport photo for an online portal, resizing and cropping should take seconds—not require installing heavy desktop software.",
+      "Here is how five popular free online image resizers and croppers compare in speed, privacy, and everyday convenience.",
+    ],
+    sections: [
+      {
+        heading: "Side-by-Side Comparison",
+        paragraphs: [
+          "Compare how each tool handles privacy, batch work, and preset convenience:",
+        ],
+        table: {
+          headers: ["Tool", "Processing", "Standout Strength", "Best Use Case"],
+          rows: [
+            ["Bulk Resize Photos", "Local browser", "Resizes hundreds of files fast", "Large photo batches"],
+            ["iLoveIMG", "Server upload", "Large all-in-one editing suite", "Multi-step cloud workflows"],
+            ["Simple Image Resizer", "Server upload", "Minimal form-friendly UI", "Quick basic pixel resizes"],
+            ["PicResize", "Server upload", "Classic crop, resize & effects", "Simple one-off edits"],
+            ["SnapFileTools", "Local browser", "Social & passport presets + zero uploads", "Private IDs, thumbnails & crops"],
+          ],
+        },
+      },
+      {
+        heading: "1. Bulk Resize Photos — Best for Massive Client-Side Batches",
+        paragraphs: [
+          "Bulk Resize Photos is a long-time favorite for photographers and store owners who need to resize hundreds of photos quickly. Like SnapFileTools, it processes files locally in your browser without sending them to a server.",
+        ],
+        links: [
+          {
+            label: "Visit Bulk Resize Photos (official site)",
+            url: "https://bulkresizephotos.com/",
+          },
+        ],
+      },
+      {
+        heading: "2. iLoveIMG — Best All-in-One Multi-Tool Suite",
+        paragraphs: [
+          "iLoveIMG is one of the highest-traffic image utility suites on the web, offering resizing, cropping, meme generation, watermarking, and conversion under one roof. It is very convenient for general multi-tool tasks, though files are uploaded to their servers and free plans include batch/size limits.",
+        ],
+        links: [{ label: "Visit iLoveIMG (official site)", url: "https://www.iloveimg.com/" }],
+      },
+      {
+        heading: "3. Simple Image Resizer — Straightforward Classic Utility",
+        paragraphs: [
+          "Simple Image Resizer focuses purely on resizing photos by percentage or dimensions for online forms and social profiles with minimal visual clutter.",
+        ],
+        links: [
+          {
+            label: "Visit Simple Image Resizer (official site)",
+            url: "https://www.simpleimageresizer.com/",
+          },
+        ],
+      },
+      {
+        heading: "4. PicResize — Veteran Browser Crop & Resize Tool",
+        paragraphs: [
+          "PicResize is one of the oldest free web tools for cropping, resizing, rotating, and applying quick visual effects to images directly in a browser tab.",
+        ],
+        links: [{ label: "Visit PicResize (official site)", url: "https://picresize.com/" }],
+      },
+      {
+        heading: "5. SnapFileTools — Built for Fast Presets & Sensitive Photos",
+        paragraphs: [
+          "SnapFileTools pairs a touch-friendly Image Cropper (Free, 1:1, 16:9, 4:5, 4:3, 9:16) with an Image Resizer featuring one-click presets for Instagram Square (1080×1080), Instagram Portrait (1080×1350), YouTube Thumbnails (1280×720), US Passports (600×600), and EU/UK Passports (413×531)—all 100% private in your browser.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Should I crop or resize first for a passport photo?",
+        answer:
+          "Crop first to match the required aspect ratio (1:1 for US 2×2 in, or portrait 35×45 mm for EU/UK), then resize to the exact pixel dimensions so your face is never stretched.",
+      },
+      {
+        question: "Which tool is best if I have 200 event photos to resize?",
+        answer:
+          "Bulk Resize Photos is specifically designed for high-speed browser batch resizing. For single social posts, thumbnails, or private passport photos, SnapFileTools offers one-click presets with instant preview.",
+      },
+    ],
+  },
+  {
+    slug: "best-free-heic-webp-converters",
+    href: "/guides/best-free-heic-webp-converters",
+    title: "Best Free HEIC & WebP to JPG Converters Compared (Cloud vs. Browser)",
+    description:
+      "Objective comparison of CloudConvert, Convertio, FreeConvert, Ezgif, and SnapFileTools for converting iPhone HEIC and WebP images to JPG or PNG.",
+    category: "Comparisons",
+    readTime: "7 min read",
+    publishedDate: "2026-12-23",
+    relatedToolSlugs: ["heic-to-jpg", "webp-to-jpg", "png-to-jpg", "jpg-to-png"],
+    intro: [
+      "Opening an iPhone .heic photo on Windows 11 or submitting a web-saved .webp file to a strict upload form usually requires a quick format conversion. Some converters focus on supporting hundreds of rare file types in the cloud, while browser-native tools trade format breadth for instant zero-upload privacy.",
+      "Compare the five most useful free options below to pick the right converter for your exact file.",
+    ],
+    sections: [
+      {
+        heading: "Cloud vs. Browser Converter Comparison",
+        paragraphs: [
+          "Notice the clear split between versatile cloud engines and private browser-based utilities:",
+        ],
+        table: {
+          headers: ["Tool", "Processing", "Notable Strengths", "Typical Free Tradeoff"],
+          rows: [
+            ["CloudConvert", "Server upload", "200+ formats (RAW, SVG, video)", "Daily conversion minutes cap"],
+            ["Convertio", "Server upload", "Google Drive & Dropbox imports", "100MB max file size on free plan"],
+            ["FreeConvert", "Server upload", "Up to 1GB files & codec options", "Upload/download wait time"],
+            ["Ezgif", "Server upload", "Fast, lightweight GIF & WebP tools", "Server upload, basic UI"],
+            ["SnapFileTools", "Local browser", "Zero uploads for HEIC, WebP, JPG, PNG", "Common image formats only"],
+          ],
+        },
+      },
+      {
+        heading: "1. CloudConvert — Gold Standard for Rare Formats",
+        paragraphs: [
+          "If you need to convert RAW camera files, SVGs, PDFs, audio, or video in addition to images, CloudConvert is hard to beat. It supports over 200 formats with reliable conversion accuracy, though all files are processed on remote cloud servers under a daily free quota.",
+        ],
+        links: [{ label: "Visit CloudConvert (official site)", url: "https://cloudconvert.com/" }],
+      },
+      {
+        heading: "2. Convertio — Great for Cloud Drive Imports",
+        paragraphs: [
+          "Convertio is hugely popular for HEIC-to-JPG and WebP conversions, especially if your files already live in Google Drive or Dropbox. Its free plan limits individual uploads to 100MB.",
+        ],
+        links: [{ label: "Visit Convertio (official site)", url: "https://convertio.co/" }],
+      },
+      {
+        heading: "3. FreeConvert — Strong for Very Large Files",
+        paragraphs: [
+          "FreeConvert handles large files (up to 1GB on the free tier) and exposes advanced compression and codec settings for power users who need fine control over output parameters.",
+        ],
+        links: [{ label: "Visit FreeConvert (official site)", url: "https://www.freeconvert.com/" }],
+      },
+      {
+        heading: "4. Ezgif — Cult-Favorite Minimalist WebP & GIF Utility",
+        paragraphs: [
+          "Ezgif keeps things fast and utilitarian with zero clutter. It is especially beloved for animated GIF editing, splitting frames, and quick WebP conversions.",
+        ],
+        links: [{ label: "Visit Ezgif (official site)", url: "https://ezgif.com/" }],
+      },
+      {
+        heading: "5. SnapFileTools — Zero-Upload Privacy for Everyday Formats",
+        paragraphs: [
+          "For everyday image formats—iPhone HEIC/HEIF, WebP, JPG, and PNG—SnapFileTools processes everything directly in your browser using HTML5 Canvas and client-side decoding. There are no daily quotas, no account prompts, and no remote server storing copies of your personal photos.",
+        ],
+      },
+      {
+        heading: "Clear Rule for Choosing",
+        paragraphs: [
+          "Pick the right tool based on what you're converting:",
+        ],
+        bullets: [
+          "Choose CloudConvert or Convertio if you need rare formats (RAW, SVG, video) or Google Drive/Dropbox imports.",
+          "Choose FreeConvert if you are converting unusually large files with custom codec options.",
+          "Choose Ezgif if you work heavily with animated GIFs.",
+          "Choose SnapFileTools when converting everyday HEIC, WebP, PNG, or JPG photos privately in your browser with zero uploads.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why choose a browser converter over CloudConvert for iPhone photos?",
+        answer:
+          "CloudConvert is fantastic for rare formats like RAW or video, but for personal iPhone HEIC photos, a browser converter like SnapFileTools avoids uploading your private camera roll to a remote server.",
+      },
+      {
+        question: "Does SnapFileTools limit how many WebP or HEIC files I can convert per day?",
+        answer:
+          "No. Because your own device handles the decoding and encoding, there are no daily conversion minute caps or paywalls.",
       },
     ],
   },

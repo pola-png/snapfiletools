@@ -209,6 +209,22 @@ export default async function GuideArticlePage({
                 </table>
               </div>
             )}
+            {section.links && section.links.length > 0 && (
+              <div className="flex flex-wrap gap-3">
+                {section.links.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 underline hover:text-blue-700"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
           </section>
         ))}
       </div>
