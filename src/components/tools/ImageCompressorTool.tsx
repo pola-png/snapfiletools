@@ -8,12 +8,27 @@ import { downloadBlob, formatBytes, stripExtension } from "@/lib/tools";
 
 type OutputFormat = "original" | "image/jpeg" | "image/webp" | "image/png";
 
-export function ImageCompressorTool() {
+interface ImageCompressorToolProps {
+  defaultTargetKb?: number;
+}
+
+export function ImageCompressorTool({
+  defaultTargetKb = 0,
+}: ImageCompressorToolProps = {}) {
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [sourcePreview, setSourcePreview] = useState<string>("");
-  const [quality, setQuality] = useState<number>(80);
-  const [maxDimension, setMaxDimension] = useState<number>(0);
-  const [outputFormat, setOutputFormat] = useState<OutputFormat>("original");
+  const [quality, setQuality] = useState<number>(defaultTargetKb > 0 ? 75 : 80);
+  const [maxDimension, setMaxDimension] = useState<number>(
+    defaultTargetKb > 0 && defaultTargetKb <= 50
+      ? 600
+      : defaultTargetKb > 0
+      ? 1280
+      : 0
+  );
+  const [targetKb, setTargetKb] = useState<number>(defaultTargetKb);
+  const [outputFormat, setOutputFormat] = useState<OutputFormat>(
+    defaultTargetKb > 0 ? "image/jpeg" : "original"
+  );
 
   const [compressedBlob, setCompressedBlob] = useState<Blob | null>(null);
   const [compressedPreview, setCompressedPreview] = useState<string>("");
@@ -36,7 +51,8 @@ export function ImageCompressorTool() {
     file: File,
     q: number,
     maxDim: number,
-    fmt: OutputFormat
+    fmt: OutputFormat,
+    kbLimit: number
   ) => {
     setIsProcessing(true);
     setError("");
@@ -46,10 +62,11 @@ export function ImageCompressorTool() {
 
       const compressed = await imageCompression(file, {
         initialQuality: q / 100,
+        maxSizeMB: kbLimit > 0 ? kbLimit / 1024 : undefined,
         maxWidthOrHeight: maxDim > 0 ? maxDim : undefined,
         useWebWorker: true,
         fileType: targetType,
-        alwaysKeepResolution: maxDim === 0,
+        alwaysKeepResolution: maxDim === 0 && kbLimit === 0,
       });
 
       const url = URL.createObjectURL(compressed);
@@ -74,7 +91,7 @@ export function ImageCompressorTool() {
     const url = URL.createObjectURL(file);
     setSourceFile(file);
     setSourcePreview(url);
-    runCompression(file, quality, maxDimension, outputFormat);
+    runCompression(file, quality, maxDimension, outputFormat, targetKb);
   };
 
   const handleDownload = () => {
@@ -105,7 +122,32 @@ export function ImageCompressorTool() {
       ) : (
         <div className="space-y-6">
           {/* Controls */}
-          <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3">
+          <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label
+                htmlFor="target-kb-select"
+                className="block text-sm font-medium text-slate-800"
+              >
+                Target Max Size
+              </label>
+              <select
+                id="target-kb-select"
+                value={targetKb}
+                onChange={(e) => {
+                  const next = Number(e.target.value);
+                  setTargetKb(next);
+                  runCompression(sourceFile, quality, maxDimension, outputFormat, next);
+                }}
+                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+              >
+                <option value={0}>Manual Quality Only</option>
+                <option value={20}>Under 20 KB</option>
+                <option value={50}>Under 50 KB</option>
+                <option value={100}>Under 100 KB</option>
+                <option value={200}>Under 200 KB</option>
+              </select>
+            </div>
+
             <div>
               <div className="flex items-center justify-between text-sm font-medium text-slate-800">
                 <label htmlFor="quality-slider" className="flex items-center gap-1.5">
@@ -124,7 +166,7 @@ export function ImageCompressorTool() {
                 onChange={(e) => {
                   const next = Number(e.target.value);
                   setQuality(next);
-                  runCompression(sourceFile, next, maxDimension, outputFormat);
+                  runCompression(sourceFile, next, maxDimension, outputFormat, targetKb);
                 }}
                 className="mt-2 w-full accent-blue-600"
               />
@@ -143,7 +185,7 @@ export function ImageCompressorTool() {
                 onChange={(e) => {
                   const next = Number(e.target.value);
                   setMaxDimension(next);
-                  runCompression(sourceFile, quality, next, outputFormat);
+                  runCompression(sourceFile, quality, next, outputFormat, targetKb);
                 }}
                 className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
               >
@@ -151,6 +193,7 @@ export function ImageCompressorTool() {
                 <option value={1920}>Max 1920 px (Full HD)</option>
                 <option value={1280}>Max 1280 px (Web)</option>
                 <option value={800}>Max 800 px (Email)</option>
+                <option value={600}>Max 600 px (Passport / ID)</option>
               </select>
             </div>
 
@@ -167,7 +210,7 @@ export function ImageCompressorTool() {
                 onChange={(e) => {
                   const next = e.target.value as OutputFormat;
                   setOutputFormat(next);
-                  runCompression(sourceFile, quality, maxDimension, next);
+                  runCompression(sourceFile, quality, maxDimension, next, targetKb);
                 }}
                 className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
               >

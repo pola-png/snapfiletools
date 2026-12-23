@@ -828,6 +828,117 @@ export const GUIDES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "compress-passport-photo-jamb-nin-waec-nigeria",
+    href: "/guides/compress-passport-photo-jamb-nin-waec-nigeria",
+    title:
+      "How to Compress Passport Photos for JAMB, NIN, WAEC & Nigerian Visa Portals (20KB–50KB)",
+    description:
+      "Practical guide to reducing photo and document KB size on Android phones or PC without installing apps—ideal for JAMB, WAEC, NIN slip, civil service, and visa uploads.",
+    category: "Portals & Exams",
+    readTime: "6 min read",
+    publishedDate: "2026-12-23",
+    relatedToolSlugs: ["image-compressor", "image-resizer", "image-cropper"],
+    intro: [
+      "Online portals across Nigeria and Africa—including JAMB registration, WAEC, NIN slip verification, civil service job applications, and visa forms—often reject phone photos because they exceed 20KB, 50KB, or 100KB. On a slower mobile data connection, uploading large 3MB–5MB photos to a cloud compressor wastes both data and time.",
+      "Because SnapFileTools runs 100% inside your phone or PC browser, you can reduce photo KB size on Android without installing an app, save mobile data, and keep your ID photos completely private.",
+    ],
+    sections: [
+      {
+        heading: "Common Portal File-Size Requirements",
+        paragraphs: [
+          "Always verify the exact instructions on your application page before uploading, as requirements can change slightly between sessions:",
+        ],
+        table: {
+          headers: ["Portal / Application", "Typical Format", "Typical Max Size"],
+          rows: [
+            ["JAMB / WAEC Registration", "JPG / JPEG", "15 KB – 50 KB"],
+            ["NIN Slip & Identity Upload", "JPG / JPEG", "50 KB – 100 KB"],
+            ["Civil Service / Job Application", "JPG (Photo & Signature)", "20 KB – 50 KB"],
+            ["Nigerian / International Visa Portal", "JPG (Passport Photo)", "50 KB – 200 KB"],
+          ],
+        },
+      },
+      {
+        heading: "How to Reduce Photo KB Size on Android Without an App",
+        paragraphs: [
+          "You don't need to install any heavy photo editor from the Play Store:",
+        ],
+        bullets: [
+          "1. Open Chrome on your Android phone and go to snapfiletools.online/compress-image-to-50kb (or 20kb / 100kb depending on your form).",
+          "2. Tap Choose Image and select the passport photo or scanned document from your Gallery.",
+          "3. Wait 1 second—everything processes locally on your phone with zero upload data used.",
+          "4. Confirm the output KB size badge sits below the portal limit and tap Download Compressed Image.",
+        ],
+      },
+      {
+        heading: "Tips for Scanned Documents & Signatures",
+        paragraphs: [
+          "For signatures targeting 20KB, sign with a dark blue or black pen on plain white paper, take the photo in bright daylight, and crop out empty edges in our Image Cropper before compressing. For certificates and NIN slips targeting 100KB, keep Max Dimension at 1280 px in JPG format so printed numbers stay sharp.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does compressing photos here waste mobile data on slow connections?",
+        answer:
+          "No. Unlike cloud websites that force you to upload a 4MB photo and download the result, SnapFileTools processes the file directly on your device—once the page loads, compression uses zero upload data.",
+      },
+      {
+        question: "Is it safe to compress NIN slips and passport photos online?",
+        answer:
+          "Yes on SnapFileTools, because your documents never leave your phone or computer. We have no upload server storing copies of your ID.",
+      },
+    ],
+  },
+  {
+    slug: "convert-png-to-jpg-without-black-background",
+    href: "/guides/convert-png-to-jpg-without-black-background",
+    title:
+      "How to Convert PNG to JPG Without a Black Background (Clean White Fill)",
+    description:
+      "Why transparent PNG logos, signatures, and stickers turn black when saved as JPG—and how to convert them cleanly onto white or any custom color in your browser.",
+    category: "Troubleshooting",
+    readTime: "4 min read",
+    publishedDate: "2026-12-23",
+    relatedToolSlugs: ["png-to-jpg", "webp-to-jpg", "image-compressor"],
+    intro: [
+      "If you have ever converted a transparent PNG logo, signature, or cutout to JPG and ended up with an ugly solid black background, you ran into a classic format limitation: JPG does not support transparency (the alpha channel).",
+      "When basic converters strip transparency without painting a background color first, empty pixels default to pure black (#000000). The fix takes two seconds inside our PNG to JPG Converter.",
+    ],
+    sections: [
+      {
+        heading: "Why Transparent Pixels Turn Black",
+        paragraphs: [
+          "In digital color memory, a completely transparent pixel is stored as RGBA(0, 0, 0, 0)—zero red, zero green, zero blue, and zero opacity. When a naive converter drops the opacity (alpha) channel to create a JPG, what remains is RGB(0, 0, 0): solid black.",
+        ],
+      },
+      {
+        heading: "How to Get a Clean White (or Custom) Background",
+        paragraphs: [
+          "Our PNG to JPG Converter and WebP to JPG / PNG Converter both paint a solid canvas background behind your image before exporting to JPG:",
+        ],
+        bullets: [
+          "1. Open the PNG to JPG Converter on snapfiletools.online.",
+          "2. Drop your transparent .png file into the upload box.",
+          "3. Use the Transparency Fill color picker—it defaults to clean white (#FFFFFF), or choose any brand color to match your website.",
+          "4. Adjust JPG Quality (85%–90% is crisp and compact) and click Download JPG.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What if I actually want to KEEP the transparent background?",
+        answer:
+          "Keep the file as PNG (or WebP). JPG cannot store transparency under any circumstances—only PNG and WebP preserve transparent backgrounds.",
+      },
+      {
+        question: "Does the same black-background issue happen with transparent WebP files?",
+        answer:
+          "Yes. Use our WebP to JPG / PNG Converter and either select PNG to preserve transparency or pick a clean Transparency Fill color when exporting to JPG.",
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {

@@ -36,6 +36,38 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/compress-image-to-20kb"
+                  className="hover:text-blue-600 hover:underline"
+                >
+                  Compress to 20KB
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/compress-image-to-50kb"
+                  className="hover:text-blue-600 hover:underline"
+                >
+                  Compress to 50KB
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/compress-image-to-100kb"
+                  className="hover:text-blue-600 hover:underline"
+                >
+                  Compress to 100KB
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/compress-image-to-200kb"
+                  className="hover:text-blue-600 hover:underline"
+                >
+                  Compress to 200KB
+                </Link>
+              </li>
             </ul>
           </div>
 

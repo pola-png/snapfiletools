@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PrivacyBadge } from "@/components/PrivacyBadge";
 import { ToolContentSection } from "@/components/ToolContentSection";
 import { ImageCompressorTool } from "@/components/tools/ImageCompressorTool";
@@ -6,9 +7,16 @@ import { ImageCompressorTool } from "@/components/tools/ImageCompressorTool";
 export const metadata: Metadata = {
   title: "Free Online Image Compressor (JPG, PNG, WebP)",
   description:
-    "Compress JPG, PNG, and WebP images up to 80% smaller with a live quality slider. 100% private client-side compression—no server uploads.",
+    "Compress JPG, PNG, and WebP images up to 80% smaller with a live quality slider or exact KB targets (20KB, 50KB, 100KB, 200KB). 100% private—no server uploads.",
   alternates: { canonical: "/image-compressor/" },
 };
+
+const KB_PRESETS = [
+  { href: "/compress-image-to-20kb", label: "Under 20 KB" },
+  { href: "/compress-image-to-50kb", label: "Under 50 KB" },
+  { href: "/compress-image-to-100kb", label: "Under 100 KB" },
+  { href: "/compress-image-to-200kb", label: "Under 200 KB" },
+];
 
 export default function ImageCompressorPage() {
   return (
@@ -19,8 +27,20 @@ export default function ImageCompressorPage() {
         </h1>
         <p className="mt-2 text-base text-slate-600">
           Shrink JPG, PNG, and WebP file sizes in seconds using a live quality
-          slider—all inside your browser.
+          slider or exact KB target—all inside your browser.
         </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-medium text-slate-500">Exact KB targets:</span>
+          {KB_PRESETS.map((preset) => (
+            <Link
+              key={preset.href}
+              href={preset.href}
+              className="rounded-full border border-slate-200 bg-white px-3 py-1 font-semibold text-blue-700 hover:border-blue-300 hover:bg-blue-50"
+            >
+              {preset.label}
+            </Link>
+          ))}
+        </div>
       </div>
 
       <ImageCompressorTool />

@@ -8,6 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const staticPages = [
     "",
+    "/compress-image-to-20kb/",
+    "/compress-image-to-50kb/",
+    "/compress-image-to-100kb/",
+    "/compress-image-to-200kb/",
     "/guides/",
     "/about/",
     "/contact/",
