@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GUIDES } from "@/lib/guides";
 import { SITE_NAME, SITE_URL, TOOLS } from "@/lib/tools";
 
 export interface FaqItem {
@@ -25,6 +26,9 @@ export function ToolContentSection({
 }: ToolContentSectionProps) {
   const currentTool = TOOLS.find((t) => t.slug === currentSlug);
   const relatedTools = TOOLS.filter((t) => t.slug !== currentSlug).slice(0, 3);
+  const relatedGuides = GUIDES.filter((g) =>
+    g.relatedToolSlugs.includes(currentSlug)
+  ).slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -140,6 +144,42 @@ export function ToolContentSection({
           ))}
         </div>
       </section>
+
+      {/* Related Guides */}
+      {relatedGuides.length > 0 && (
+        <section aria-labelledby="related-guides-heading">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2
+              id="related-guides-heading"
+              className="text-xl font-bold tracking-tight text-slate-900"
+            >
+              Helpful Guides for This Tool
+            </h2>
+            <Link
+              href="/guides"
+              className="text-sm font-semibold text-blue-600 hover:underline"
+            >
+              All guides →
+            </Link>
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {relatedGuides.map((guide) => (
+              <Link
+                key={guide.slug}
+                href={guide.href}
+                className="group rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-blue-300 hover:shadow-sm"
+              >
+                <span className="inline-block rounded-md bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
+                  {guide.category} · {guide.readTime}
+                </span>
+                <h3 className="mt-2 text-sm font-semibold leading-snug text-slate-900 group-hover:text-blue-600">
+                  {guide.title}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Related Tools */}
       <section aria-labelledby="related-heading">

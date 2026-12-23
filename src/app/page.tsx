@@ -2,17 +2,23 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowRight,
+  BookOpen,
+  Cpu,
   Crop,
   FileImage,
+  HardDrive,
   Image as ImageIcon,
+  Lock,
   Minimize2,
   RefreshCw,
   Scaling,
   ShieldCheck,
   Smartphone,
+  Upload,
   Zap,
 } from "lucide-react";
 import { PrivacyBadge } from "@/components/PrivacyBadge";
+import { GUIDES } from "@/lib/guides";
 import { SITE_DOMAIN, SITE_NAME, SITE_URL, TOOLS, ToolInfo } from "@/lib/tools";
 
 export const metadata: Metadata = {
@@ -42,7 +48,16 @@ function ToolIcon({ name }: { name: ToolInfo["iconName"] }) {
   }
 }
 
+const FORMAT_ROWS = [
+  ["JPG (JPEG)", "Lossy", "No", "Small", "Universal", "Photos, passports, email"],
+  ["PNG", "Lossless", "Yes", "Large", "Universal", "Logos, UI, sharp text"],
+  ["WebP", "Both", "Yes", "Smallest", "97%+ browsers", "Fast websites & Core Web Vitals"],
+  ["HEIC / HEIF", "Lossy / High", "Yes", "Very small", "Apple (needs convert on Windows)", "iPhone camera originals"],
+];
+
 export default function HomePage() {
+  const featuredGuides = GUIDES.slice(0, 3);
+
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -58,6 +73,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
+
       {/* Hero */}
       <section className="mx-auto max-w-3xl text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
@@ -124,40 +140,211 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why Client-Side */}
-      <section className="mt-16 rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
-        <div className="grid gap-8 md:grid-cols-3">
-          <div>
-            <ShieldCheck className="h-6 w-6 text-emerald-600" />
+      {/* How HTML5 Canvas Local Processing Works */}
+      <section
+        aria-labelledby="how-it-works-heading"
+        className="mt-16 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+      >
+        <div className="max-w-2xl">
+          <h2
+            id="how-it-works-heading"
+            className="text-2xl font-bold tracking-tight text-slate-900"
+          >
+            How Browser-Based HTML5 Canvas Processing Works
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Traditional online converters upload your photos to a remote server,
+            process them in a queue, and send them back. SnapFileTools skips the
+            server entirely by using your browser&apos;s built-in rendering
+            engine.
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
+              <Upload className="h-4 w-4" aria-hidden="true" />
+            </span>
             <h3 className="mt-3 text-base font-bold text-slate-900">
-              Zero File Uploads
+              1. Local File Read
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              All image processing uses HTML5 Canvas and browser-native
-              JavaScript. Personal photos, IDs, and documents never leave your
-              device.
+              When you select or drop a file, your browser loads it directly
+              from your disk into temporary memory as a local Blob URL—nothing
+              is transmitted over the network.
             </p>
           </div>
-          <div>
-            <Zap className="h-6 w-6 text-blue-600" />
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700">
+              <Cpu className="h-4 w-4" aria-hidden="true" />
+            </span>
             <h3 className="mt-3 text-base font-bold text-slate-900">
-              Instant Results
+              2. In-Memory Canvas &amp; Workers
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              Skip upload queues and slow server round-trips. Conversions and
-              compressions happen at your CPU&apos;s full speed.
+              Our client-side JavaScript draws the image onto an HTML5{" "}
+              <code className="rounded bg-slate-200/70 px-1 py-0.5 text-xs">
+                &lt;canvas&gt;
+              </code>{" "}
+              (or Web Worker thread for HEIC decoding and compression) and
+              applies your exact quality, format, or dimensions.
             </p>
           </div>
-          <div>
-            <ImageIcon className="h-6 w-6 text-indigo-600" />
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+              <HardDrive className="h-4 w-4" aria-hidden="true" />
+            </span>
             <h3 className="mt-3 text-base font-bold text-slate-900">
-              Built for Everyday Formats
+              3. Instant Download &amp; Clear
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              Dedicated tools for JPG, PNG, WebP, and Apple HEIC so you can
-              optimize for websites, Windows PCs, social feeds, and forms.
+              The output saves directly back to your device. Closing or
+              refreshing the tab clears the temporary browser memory
+              automatically.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Why Privacy Matters for IDs & Documents */}
+      <section className="mt-12 grid gap-6 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6 sm:p-8 md:grid-cols-3">
+        <div className="md:col-span-2">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800">
+            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+            Privacy Matters
+          </div>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+            Safe for Passports, IDs, Receipts &amp; Client Photos
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+            Every day, people resize passport photos for visa portals, convert
+            iPhone photos of receipts, or compress scanned ID cards on random
+            cloud websites—leaving copies of sensitive personal data on servers
+            they don&apos;t control. Because SnapFileTools has no image-upload
+            backend at all, there is zero server storage, zero log retention,
+            and zero risk of your personal files leaking in a breach.
+          </p>
+        </div>
+        <div className="flex flex-col justify-center gap-3 rounded-xl border border-emerald-200 bg-white p-5">
+          <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+            <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" />
+            <span>Zero server uploads</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+            <Zap className="h-5 w-5 shrink-0 text-blue-600" />
+            <span>No queues or watermarks</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+            <ImageIcon className="h-5 w-5 shrink-0 text-indigo-600" />
+            <span>No sign-up required</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Format Comparison Table */}
+      <section aria-labelledby="format-chart-heading" className="mt-16">
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <h2
+              id="format-chart-heading"
+              className="text-2xl font-bold tracking-tight text-slate-900"
+            >
+              Quick Image Format Comparison
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Not sure which format to export? Compare compression,
+              transparency, and compatibility at a glance.
+            </p>
+          </div>
+          <Link
+            href="/guides/webp-vs-jpg-vs-png"
+            className="text-sm font-semibold text-blue-600 hover:underline"
+          >
+            Read full format guide →
+          </Link>
+        </div>
+
+        <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <thead className="border-b border-slate-200 bg-slate-50">
+              <tr>
+                <th className="px-4 py-3 font-semibold text-slate-900">Format</th>
+                <th className="px-4 py-3 font-semibold text-slate-900">Compression</th>
+                <th className="px-4 py-3 font-semibold text-slate-900">Transparency</th>
+                <th className="px-4 py-3 font-semibold text-slate-900">File Size</th>
+                <th className="px-4 py-3 font-semibold text-slate-900">Compatibility</th>
+                <th className="px-4 py-3 font-semibold text-slate-900">Best For</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              {FORMAT_ROWS.map((row) => (
+                <tr key={row[0]} className="hover:bg-slate-50/70">
+                  {row.map((cell, idx) => (
+                    <td
+                      key={idx}
+                      className={`px-4 py-3 ${
+                        idx === 0
+                          ? "font-semibold text-slate-900"
+                          : "text-slate-600"
+                      }`}
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Featured Guides */}
+      <section aria-labelledby="guides-heading" className="mt-16">
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <h2
+              id="guides-heading"
+              className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900"
+            >
+              <BookOpen className="h-5 w-5 text-blue-600" aria-hidden="true" />
+              Helpful Guides &amp; Tutorials
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              In-depth walkthroughs for passport photos, website speed, and
+              everyday image troubleshooting.
+            </p>
+          </div>
+          <Link
+            href="/guides"
+            className="text-sm font-semibold text-blue-600 hover:underline"
+          >
+            Browse all {GUIDES.length} guides →
+          </Link>
+        </div>
+
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredGuides.map((guide) => (
+            <Link
+              key={guide.slug}
+              href={guide.href}
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-blue-300 hover:shadow-md"
+            >
+              <div>
+                <span className="inline-block rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                  {guide.category} · {guide.readTime}
+                </span>
+                <h3 className="mt-3 text-base font-bold leading-snug text-slate-900 group-hover:text-blue-600">
+                  {guide.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {guide.description}
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-600">
+                Read Guide <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
     </div>

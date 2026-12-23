@@ -43,6 +43,16 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <Link
+            href="/guides"
+            className={`rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
+              pathname.startsWith("/guides")
+                ? "bg-blue-50 text-blue-700"
+                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            }`}
+          >
+            Guides
+          </Link>
         </nav>
 
         <button
@@ -72,6 +82,17 @@ export function SiteHeader() {
               }`}
             >
               All Tools
+            </Link>
+            <Link
+              href="/guides"
+              onClick={() => setMobileOpen(false)}
+              className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
+                pathname.startsWith("/guides")
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-slate-700 hover:bg-slate-100"
+              }`}
+            >
+              Guides &amp; Tutorials
             </Link>
             {TOOLS.map((tool) => {
               const active = isActive(tool.href);

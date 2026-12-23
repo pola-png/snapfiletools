@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GUIDES } from "@/lib/guides";
 import { SITE_URL, TOOLS } from "@/lib/tools";
 
 export const dynamic = "force-static";
@@ -7,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const staticPages = [
     "",
+    "/guides/",
     "/about/",
     "/contact/",
     "/privacy-policy/",
@@ -14,11 +16,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const toolPages = TOOLS.map((tool) => `${tool.href}/`);
+  const guidePages = GUIDES.map((guide) => `${guide.href}/`);
 
-  return [...staticPages, ...toolPages].map((path) => ({
+  return [...staticPages, ...toolPages, ...guidePages].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,
-    changeFrequency: path === "" ? "weekly" : "monthly",
-    priority: path === "" ? 1.0 : path.includes("privacy") || path.includes("terms") ? 0.4 : 0.8,
+    changeFrequency:
+      path === "" || path === "/guides/" ? "weekly" : "monthly",
+    priority:
+      path === ""
+        ? 1.0
+        : path.includes("privacy") || path.includes("terms")
+        ? 0.4
+        : 0.8,
   }));
 }

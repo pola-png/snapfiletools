@@ -45,6 +45,11 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
+                <Link href="/guides" className="hover:text-blue-600 hover:underline">
+                  Guides &amp; Tutorials
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-blue-600 hover:underline">
                   About Us
                 </Link>
