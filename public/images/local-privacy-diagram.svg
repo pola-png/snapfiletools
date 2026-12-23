@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none" role="img" aria-label="100 percent local browser processing privacy illustration">
+  <defs>
+    <linearGradient id="privBg" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="shGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <filter id="softSh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="420" rx="24" fill="url(#privBg)"/>
+
+  <!-- Laptop -->
+  <g filter="url(#softSh)">
+    <rect x="86" y="96" width="320" height="208" rx="16" fill="#0f172a"/>
+    <rect x="102" y="112" width="288" height="176" rx="8" fill="#ffffff"/>
+    <!-- Photo inside laptop -->
+    <rect x="134" y="138" width="224" height="124" rx="10" fill="#dbeafe"/>
+    <circle cx="308" cy="172" r="16" fill="#fbbf24"/>
+    <path d="M134 228 L194 182 L248 220 L296 186 L358 232 L358 262 L134 262 Z" fill="#2563eb" opacity="0.4"/>
+    <path d="M134 242 L206 202 L274 244 L322 214 L358 238 L358 262 L134 262 Z" fill="#1e3a8a" opacity="0.35"/>
+    <!-- Laptop base -->
+    <path d="M56 304 H436 C436 320 422 330 404 330 H88 C70 330 56 320 56 304 Z" fill="#cbd5e1"/>
+    <rect x="208" y="304" width="76" height="8" rx="4" fill="#94a3b8"/>
+  </g>
+
+  <!-- Privacy Shield Overlay on Laptop Corner -->
+  <g filter="url(#softSh)" transform="translate(332,68)">
+    <circle cx="44" cy="44" r="44" fill="#ffffff"/>
+    <path d="M44 12 L70 22 V42 C70 59 58.6 70.6 44 76 C29.4 70.6 18 59 18 42 V22 L44 12 Z" fill="url(#shGrad)"/>
+    <path d="M33 44 L40 51 L56 35" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Blocked Cloud Upload Icon (Right side) -->
+  <g transform="translate(462,168)">
+    <path d="M32 68 H94 C108 68 118 58 118 45 C118 33 109 23 97 22 C93 8 80 0 65 0 C48 0 34 12 31 28 C18 29 8 38 8 50 C8 60 18 68 32 68 Z" fill="#e2e8f0"/>
+    <!-- Crossed out circle -->
+    <circle cx="63" cy="38" r="28" fill="#ffffff" stroke="#ef4444" stroke-width="4" opacity="0.95"/>
+    <line x1="44" y1="57" x2="82" y2="19" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

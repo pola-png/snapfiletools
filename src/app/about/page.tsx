@@ -17,27 +17,40 @@ export default function AboutPage() {
       </h1>
       <p className="mt-2 text-sm font-medium text-blue-600">{SITE_DOMAIN}</p>
 
-      <div className="mt-8 space-y-6 text-base leading-relaxed text-slate-700">
-        <p>
-          <strong>{SITE_NAME}</strong> was built to fix a simple everyday
-          annoyance: whenever you need to shrink a passport photo under 50KB,
-          convert a stubborn iPhone{" "}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">.heic</code>{" "}
-          picture on Windows, or turn a web-saved{" "}
-          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">.webp</code>{" "}
-          image into a normal JPG, most websites ask you to upload your personal
-          files to a remote server, hit you with watermarks, or lock basic
-          options behind a paywall.
-        </p>
-        <p>
-          Our independent web engineering and editorial team created{" "}
-          {SITE_NAME} as a cleaner, privacy-first alternative. Every tool on
-          this site runs <strong>100% locally inside your web browser</strong>{" "}
-          using HTML5 Canvas APIs, Web Workers, and open web standards. Your
-          images never leave your phone or computer—which means faster results
-          and complete peace of mind for IDs, receipts, family photos, and
-          client work.
-        </p>
+      <div className="mt-8 grid items-center gap-8 md:grid-cols-5">
+        <div className="space-y-5 text-base leading-relaxed text-slate-700 md:col-span-3">
+          <p>
+            <strong>{SITE_NAME}</strong> was built to fix a simple everyday
+            annoyance: whenever you need to shrink a passport photo under 50KB,
+            convert a stubborn iPhone{" "}
+            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">.heic</code>{" "}
+            picture on Windows, or turn a web-saved{" "}
+            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">.webp</code>{" "}
+            image into a normal JPG, most websites ask you to upload your personal
+            files to a remote server, hit you with watermarks, or lock basic
+            options behind a paywall.
+          </p>
+          <p>
+            Our independent web engineering and editorial team created{" "}
+            {SITE_NAME} as a cleaner, privacy-first alternative. Every tool on
+            this site runs <strong>100% locally inside your web browser</strong>{" "}
+            using HTML5 Canvas APIs, Web Workers, and open web standards. Your
+            images never leave your phone or computer—which means faster results
+            and complete peace of mind for IDs, receipts, family photos, and
+            client work.
+          </p>
+        </div>
+
+        <div className="md:col-span-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/local-privacy-diagram.svg"
+            alt="SnapFileTools local browser processing privacy diagram"
+            width={640}
+            height={420}
+            className="h-auto w-full rounded-2xl border border-slate-200 bg-white shadow-xs"
+          />
+        </div>
       </div>
 
       {/* Core Principles */}

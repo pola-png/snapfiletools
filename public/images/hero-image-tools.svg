@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none" role="img" aria-label="Browser-based image tools illustration">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="55%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <linearGradient id="photoSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Soft background -->
+  <rect width="800" height="480" rx="28" fill="url(#bgGrad)"/>
+  <circle cx="110" cy="90" r="64" fill="#dbeafe" opacity="0.65"/>
+  <circle cx="710" cy="390" r="82" fill="#d1fae5" opacity="0.7"/>
+  <circle cx="670" cy="80" r="28" fill="#e0e7ff" opacity="0.8"/>
+
+  <!-- Main browser window -->
+  <g filter="url(#cardShadow)">
+    <rect x="96" y="64" width="608" height="352" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <!-- Browser header bar -->
+    <rect x="96" y="64" width="608" height="44" rx="20" fill="#f1f5f9"/>
+    <rect x="96" y="92" width="608" height="16" fill="#f1f5f9"/>
+    <line x1="96" y1="108" x2="704" y2="108" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="124" cy="86" r="5.5" fill="#cbd5e1"/>
+    <circle cx="142" cy="86" r="5.5" fill="#cbd5e1"/>
+    <circle cx="160" cy="86" r="5.5" fill="#cbd5e1"/>
+    <rect x="192" y="75" width="260" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="208" y="83" width="128" height="6" rx="3" fill="#94a3b8" opacity="0.5"/>
+
+    <!-- Left photo workspace -->
+    <rect x="128" y="136" width="292" height="212" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <!-- Photo card inside workspace -->
+    <g transform="translate(152,158)">
+      <rect width="244" height="168" rx="10" fill="url(#photoSky)"/>
+      <circle cx="188" cy="48" r="22" fill="#fde68a" opacity="0.95"/>
+      <path d="M0 128 L66 76 L124 120 L176 82 L244 134 L244 168 L0 168 Z" fill="#1e3a8a" opacity="0.35"/>
+      <path d="M0 144 L78 96 L154 142 L208 106 L244 136 L244 168 L0 168 Z" fill="#0f172a" opacity="0.3"/>
+      <!-- Crop corner handles -->
+      <path d="M-4 18 V-4 H18" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+      <path d="M226 -4 H248 V18" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-4 150 V172 H18" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+      <path d="M226 172 H248 V150" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Right control panel -->
+    <rect x="448" y="136" width="224" height="212" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="470" y="160" width="96" height="10" rx="5" fill="#0f172a" opacity="0.8"/>
+    <!-- Slider 1 -->
+    <rect x="470" y="190" width="180" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="470" y="190" width="128" height="8" rx="4" fill="#2563eb"/>
+    <circle cx="598" cy="194" r="9" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+
+    <!-- Slider 2 -->
+    <rect x="470" y="228" width="76" height="8" rx="4" fill="#64748b" opacity="0.6"/>
+    <rect x="470" y="248" width="180" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="470" y="248" width="96" height="8" rx="4" fill="#4f46e5"/>
+    <circle cx="566" cy="252" r="9" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/>
+
+    <!-- Format pills -->
+    <rect x="470" y="280" width="54" height="26" rx="7" fill="#2563eb"/>
+    <rect x="484" y="290" width="26" height="6" rx="3" fill="#ffffff"/>
+    <rect x="533" y="280" width="54" height="26" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="547" y="290" width="26" height="6" rx="3" fill="#64748b" opacity="0.7"/>
+    <rect x="596" y="280" width="54" height="26" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="610" y="290" width="26" height="6" rx="3" fill="#64748b" opacity="0.7"/>
+
+    <!-- Bottom download bar -->
+    <rect x="128" y="366" width="164" height="26" rx="13" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <circle cx="146" cy="379" r="6" fill="#10b981"/>
+    <path d="M143.5 379 L145.3 380.8 L148.8 377.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="160" y="376" width="114" height="6" rx="3" fill="#065f46" opacity="0.65"/>
+
+    <rect x="526" y="362" width="146" height="34" rx="10" fill="#2563eb"/>
+    <rect x="556" y="376" width="86" height="6" rx="3" fill="#ffffff"/>
+  </g>
+
+  <!-- Floating Privacy Shield Badge -->
+  <g filter="url(#cardShadow)" transform="translate(646,118)">
+    <circle cx="32" cy="32" r="32" fill="#ffffff"/>
+    <path d="M32 10 L50 18 V32 C50 43.5 42.2 51.4 32 55 C21.8 51.4 14 43.5 14 32 V18 L32 10 Z" fill="url(#shieldGrad)"/>
+    <path d="M24.5 32.5 L29.5 37.5 L40 27" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

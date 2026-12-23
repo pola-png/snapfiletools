@@ -75,22 +75,35 @@ export default function HomePage() {
       />
 
       {/* Hero */}
-      <section className="mx-auto max-w-3xl text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-          <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-          100% Client-Side · Instant &amp; Free
-        </span>
-        <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-          Fast, Private Image Tools Right in Your Browser
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-slate-600">
-          Compress, convert, resize, and crop JPG, PNG, WebP, and iPhone HEIC
-          images in seconds. Every tool on{" "}
-          <span className="font-semibold text-slate-800">{SITE_DOMAIN}</span>{" "}
-          runs locally on your device—your files never touch a server.
-        </p>
-        <div className="mx-auto max-w-2xl text-left">
-          <PrivacyBadge />
+      <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="text-center lg:text-left">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+            <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+            100% Client-Side · Instant &amp; Free
+          </span>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+            Fast, Private Image Tools Right in Your Browser
+          </h1>
+          <p className="mt-4 text-lg leading-relaxed text-slate-600">
+            Compress, convert, resize, and crop JPG, PNG, WebP, and iPhone HEIC
+            images in seconds. Every tool on{" "}
+            <span className="font-semibold text-slate-800">{SITE_DOMAIN}</span>{" "}
+            runs locally on your device—your files never touch a server.
+          </p>
+          <div className="text-left">
+            <PrivacyBadge />
+          </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-xl">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-image-tools.svg"
+            alt="SnapFileTools browser workspace showing private local image compression, cropping, and conversion"
+            width={800}
+            height={480}
+            className="h-auto w-full rounded-2xl border border-slate-200 shadow-sm"
+          />
         </div>
       </section>
 
@@ -207,8 +220,8 @@ export default function HomePage() {
       </section>
 
       {/* Why Privacy Matters for IDs & Documents */}
-      <section className="mt-12 grid gap-6 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6 sm:p-8 md:grid-cols-3">
-        <div className="md:col-span-2">
+      <section className="mt-12 grid items-center gap-6 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6 sm:p-8 md:grid-cols-2">
+        <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
             Privacy Matters
@@ -224,20 +237,30 @@ export default function HomePage() {
             backend at all, there is zero server storage, zero log retention,
             and zero risk of your personal files leaking in a breach.
           </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900">
+              <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              Zero server uploads
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900">
+              <Zap className="h-4 w-4 text-blue-600" />
+              No queues or watermarks
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900">
+              <ImageIcon className="h-4 w-4 text-indigo-600" />
+              No sign-up required
+            </span>
+          </div>
         </div>
-        <div className="flex flex-col justify-center gap-3 rounded-xl border border-emerald-200 bg-white p-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-            <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" />
-            <span>Zero server uploads</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-            <Zap className="h-5 w-5 shrink-0 text-blue-600" />
-            <span>No queues or watermarks</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-            <ImageIcon className="h-5 w-5 shrink-0 text-indigo-600" />
-            <span>No sign-up required</span>
-          </div>
+        <div className="mx-auto w-full max-w-md">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/local-privacy-diagram.svg"
+            alt="Diagram showing images processed inside a protected local browser with cloud uploads blocked"
+            width={640}
+            height={420}
+            className="h-auto w-full rounded-xl border border-emerald-200 bg-white shadow-xs"
+          />
         </div>
       </section>
 

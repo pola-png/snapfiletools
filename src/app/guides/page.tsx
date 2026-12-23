@@ -28,19 +28,32 @@ export default function GuidesIndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
       />
 
-      <div className="max-w-3xl">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-          Knowledge Hub
-        </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Image Optimization Guides &amp; Tutorials
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
-          Practical, step-by-step articles to help you solve everyday image
-          problems—from shrinking passport photos under 50KB to opening iPhone
-          HEIC files on Windows 11 and speeding up your website.
-        </p>
+      <div className="grid items-center gap-8 lg:grid-cols-2">
+        <div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            Knowledge Hub
+          </span>
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Image Optimization Guides &amp; Tutorials
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
+            Practical, step-by-step articles to help you solve everyday image
+            problems—from shrinking passport photos under 50KB to opening iPhone
+            HEIC files on Windows 11 and speeding up your website.
+          </p>
+        </div>
+
+        <div className="mx-auto w-full max-w-lg">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/guides-cover.svg"
+            alt="Illustration of image format guides for JPG, PNG, WebP, and HEIC"
+            width={800}
+            height={380}
+            className="h-auto w-full rounded-2xl border border-slate-200 shadow-xs"
+          />
+        </div>
       </div>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
